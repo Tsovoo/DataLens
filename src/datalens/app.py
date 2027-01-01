@@ -1,19 +1,17 @@
 
-import streamlit as st
 import pandas as pd
+import streamlit as st
 
 from datalens.processor import (
+    clean_dataset,
     get_data_overview,
     get_missing_values,
-    clean_dataset,
 )
-
 from datalens.visualizer import (
-    create_histogram,
     create_bar_chart,
+    create_histogram,
     create_scatter_plot,
 )
-
 
 # ==========================================
 # PAGE CONFIGURATION
@@ -332,7 +330,7 @@ else:
                 mime="text/csv",
             )
 
-    except Exception as error:
+    except Exception as error: # noqa: BLE001
 
         st.error(
             f"Unable to process the uploaded file: {error}"
